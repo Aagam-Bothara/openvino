@@ -426,6 +426,14 @@ void CompiledModel::release_memory() {
                         "infer requests are completed before releasing memory.");
         auto ctx = graph.getGraphContext();
         ctx->releaseMemory();
+        // clear runtime primitive and snippets caches to free shape-specific compiled primitives
+        // and JIT code that can accumulate significant memory with dynamic input shapes
+        if (auto cache = ctx->getParamsCache()) {
+            cache->clear();
+        }
+        if (auto cache = ctx->getSnippetsParamsCache()) {
+            cache->clear();
+        }
     }
 }
 

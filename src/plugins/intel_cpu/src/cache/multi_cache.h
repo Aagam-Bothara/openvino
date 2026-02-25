@@ -35,6 +35,13 @@ public:
     explicit MultiCache(size_t capacity) : _capacity(capacity) {}
 
     /**
+     * @brief Clears all cached entries, freeing associated memory.
+     */
+    void clear() {
+        _storage.clear();
+    }
+
+    /**
      * @brief Searches a value of ValueType in the cache using the provided key or creates a new ValueType instance (if
      * nothing was found) using the key and the builder functor and adds the new record to the cache
      * @param key is the search key
